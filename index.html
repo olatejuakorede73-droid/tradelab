@@ -37,8 +37,6 @@ body{
   padding:15px;
 }
 
-/* HEADER */
-
 header{
   display:flex;
   justify-content:space-between;
@@ -59,8 +57,6 @@ header{
   color:var(--green);
   font:10px monospace;
 }
-
-/* NAVIGATION */
 
 .nav{
   display:flex;
@@ -85,8 +81,6 @@ header{
   background:rgba(63,216,198,.08);
 }
 
-/* PAGES */
-
 .page{
   display:none;
 }
@@ -94,8 +88,6 @@ header{
 .page.active{
   display:block;
 }
-
-/* CARDS */
 
 .card{
   background:linear-gradient(
@@ -124,10 +116,6 @@ header{
   color:var(--muted);
   font:9px monospace;
 }
-
-/* =====================================================
-CALCULATOR
-===================================================== */
 
 .calcGrid{
   display:grid;
@@ -253,10 +241,6 @@ input:focus,select:focus{
   font:10px monospace;
 }
 
-/* =====================================================
-ANALYZER
-===================================================== */
-
 .analyzerTop{
   display:flex;
   gap:7px;
@@ -276,6 +260,7 @@ ANALYZER
   color:var(--muted);
   border:1px solid var(--line);
   border-radius:7px;
+  cursor:pointer;
 }
 
 .analyzerTop button.active{
@@ -343,10 +328,6 @@ ANALYZER
   margin-top:5px;
   font:12px monospace;
 }
-
-/* =====================================================
-JOURNAL
-===================================================== */
 
 .stats{
   display:grid;
@@ -456,18 +437,13 @@ td{
   border-radius:3px 3px 0 0;
 }
 
-/* MOBILE */
-
 @media(max-width:850px){
-
   .chartLayout{
     grid-template-columns:1fr;
   }
-
 }
 
 @media(max-width:650px){
-
   .calcGrid,
   .formGrid{
     grid-template-columns:1fr;
@@ -480,7 +456,6 @@ td{
   #chart{
     height:430px;
   }
-
 }
 
 footer{
@@ -489,7 +464,6 @@ footer{
   font:9px monospace;
   padding:20px 0;
 }
-
 </style>
 </head>
 
@@ -498,229 +472,104 @@ footer{
 <div class="app">
 
 <header>
-
-<div class="logo">
-Trade<span>Lab</span>
-</div>
-
-<div class="status">
-● APP READY
-</div>
-
+  <div class="logo">Trade<span>Lab</span></div>
+  <div class="status">● APP READY</div>
 </header>
-
-
-<!-- NAVIGATION -->
 
 <nav class="nav">
 
-<button class="active"
-onclick="showPage('calculator',this)">
+<button class="active" onclick="showPage('calculator',this)">
 Calculator
 </button>
 
-<button
-onclick="showPage('analyzer',this)">
+<button onclick="showPage('analyzer',this)">
 Market Analyzer
 </button>
 
-<button
-onclick="showPage('journal',this)">
+<button onclick="showPage('journal',this)">
 Trading Journal
 </button>
 
-<button
-onclick="showPage('performance',this)">
+<button onclick="showPage('performance',this)">
 Performance
 </button>
 
 </nav>
 
 
-<!-- =====================================================
-1. RISK CALCULATOR
-===================================================== -->
+<!-- CALCULATOR -->
 
-<section
-id="calculator"
-class="page active">
+<section id="calculator" class="page active">
 
 <div class="card">
 
 <div class="title">
-
 <h2>Risk / Reward Calculator</h2>
-
 <span>POSITION SIZING</span>
-
 </div>
 
-
-<div
-id="directionBadge"
-class="badge invalid">
-
+<div id="directionBadge" class="badge invalid">
 — ENTER VALID LEVELS —
-
 </div>
-
 
 <div class="calcGrid">
 
+<div class="field">
+<label>Account Balance <span>USD</span></label>
+<input id="balance" type="number" value="10000" step="any">
+</div>
 
 <div class="field">
-
-<label>
-Account Balance
-<span>USD</span>
-</label>
-
-<input
-id="balance"
-type="number"
-value="10000"
-step="any"
->
-
+<label>Risk Per Trade <span>%</span></label>
+<input id="riskPct" type="number" value="1" step="any">
 </div>
-
 
 <div class="field">
-
-<label>
-Risk Per Trade
-<span>%</span>
-</label>
-
-<input
-id="riskPct"
-type="number"
-value="1"
-step="any"
->
-
+<label>Entry Price <span>USD</span></label>
+<input id="calcEntry" type="number" value="100" step="any">
 </div>
-
 
 <div class="field">
-
-<label>
-Entry Price
-<span>USD</span>
-</label>
-
-<input
-id="calcEntry"
-type="number"
-value="100"
-step="any"
->
-
+<label>Stop Loss <span>USD</span></label>
+<input id="calcStop" type="number" value="95" step="any">
 </div>
-
 
 <div class="field">
-
-<label>
-Stop Loss
-<span>USD</span>
-</label>
-
-<input
-id="calcStop"
-type="number"
-value="95"
-step="any"
->
-
-</div>
-
-
-<div class="field">
-
-<label>
-Take Profit
-<span>USD</span>
-</label>
-
-<input
-id="calcTarget"
-type="number"
-value="115"
-step="any"
->
-
+<label>Take Profit <span>USD</span></label>
+<input id="calcTarget" type="number" value="115" step="any">
 </div>
 
 </div>
-
 </div>
-
 
 <div class="card">
 
 <div class="title">
-
 <h2>Results</h2>
-
 <span>AUTOMATIC</span>
-
 </div>
-
 
 <div class="results">
 
 <div class="result">
-
 <small>Risk Amount</small>
-
-<strong
-id="riskAmount"
-class="red">
-$0.00
-</strong>
-
+<strong id="riskAmount" class="red">$0.00</strong>
 </div>
 
-
 <div class="result">
-
 <small>Position Size</small>
-
-<strong
-id="positionSize"
-class="cyan">
-0
-</strong>
-
+<strong id="positionSize" class="cyan">0</strong>
 </div>
 
-
 <div class="result">
-
 <small>Position Value</small>
-
-<strong
-id="positionValue"
-class="cyan">
-$0.00
-</strong>
-
+<strong id="positionValue" class="cyan">$0.00</strong>
 </div>
-
 
 <div class="result">
-
 <small>Potential Profit</small>
-
-<strong
-id="potentialProfit"
-class="green">
-$0.00
-</strong>
-
+<strong id="potentialProfit" class="green">$0.00</strong>
 </div>
-
 
 <div class="result wide">
 
@@ -728,46 +577,32 @@ $0.00
 
 <div class="rrbar">
 
-<div
-id="riskBar"
-class="rrrisk"
-style="width:50%">
+<div id="riskBar" class="rrrisk" style="width:50%">
 RISK
 </div>
 
-<div
-id="rewardBar"
-class="rrreward"
-style="width:50%">
+<div id="rewardBar" class="rrreward" style="width:50%">
 REWARD
 </div>
 
 </div>
 
-<p
-style="
+<p style="
 text-align:center;
 color:var(--muted);
 font:11px monospace;
 margin-top:9px;
 ">
-
 R:R
-
-<strong
-id="rrValue"
-class="cyan">
+<strong id="rrValue" class="cyan">
 1 : 1.00
 </strong>
-
 </p>
 
 </div>
-
 </div>
 
-<div
-id="calcWarning"
+<div id="calcWarning"
 style="
 display:none;
 color:var(--red);
@@ -776,83 +611,44 @@ border:1px solid rgba(241,109,98,.2);
 border-radius:8px;
 padding:10px;
 margin-top:12px;
-font:10px monospace;
-">
+font:10px monospace;">
 </div>
 
 </div>
-
 </section>
 
 
-<!-- =====================================================
-2. MARKET ANALYZER
-===================================================== -->
+<!-- MARKET ANALYZER -->
 
-<section
-id="analyzer"
-class="page">
+<section id="analyzer" class="page">
 
 <div class="analyzerTop">
 
 <select id="pairSelect">
-
 <option>EUR/USD</option>
 <option>GBP/USD</option>
 <option>USD/JPY</option>
 <option>XAU/USD</option>
 <option>BTC/USD</option>
-
 </select>
 
-
 <select id="timeSelect">
-
 <option>5m</option>
 <option selected>15m</option>
 <option>1H</option>
 <option>4H</option>
 <option>1D</option>
-
 </select>
 
+<button id="fvgTool" onclick="toggleTool('fvg')">FVG</button>
+<button id="liqTool" onclick="toggleTool('liquidity')">LIQUIDITY</button>
+<button id="supTool" onclick="toggleTool('support')">SUPPORT</button>
+<button id="resTool" onclick="toggleTool('resistance')">RESISTANCE</button>
+<button id="bosTool" onclick="toggleTool('bos')">BOS</button>
 
-<button
-id="fvgTool"
-onclick="toggleTool('fvg')">
-FVG
-</button>
-
-<button
-id="liqTool"
-onclick="toggleTool('liquidity')">
-LIQUIDITY
-</button>
-
-<button
-id="supTool"
-onclick="toggleTool('support')">
-SUPPORT
-</button>
-
-<button
-id="resTool"
-onclick="toggleTool('resistance')">
-RESISTANCE
-</button>
-
-<button
-id="bosTool"
-onclick="toggleTool('bos')">
-BOS
-</button>
-
-<button onclick="generateCandles();drawChart()">
-RESET
-</button>
+<button onclick="generateCandles();drawChart()">RESET</button>
 
 </div>
-
 
 <div class="chartLayout">
 
@@ -861,227 +657,108 @@ RESET
 <div class="chartHeader">
 
 <div>
+<div class="chartPair" id="chartPair">EUR/USD</div>
 
-<div
-class="chartPair"
-id="chartPair">
-EUR/USD
-</div>
-
-<div
-class="chartInfo"
-id="chartTime">
+<div class="chartInfo" id="chartTime">
 15m • Market Analyzer
 </div>
-
 </div>
 
-<div
-id="trendText"
-class="green">
+<div id="trendText" class="green">
 BULLISH
 </div>
 
 </div>
-
 
 <canvas id="chart"></canvas>
 
 </div>
 
-
 <div class="analysisPanel">
 
 <div class="title">
-
 <h2>Analysis</h2>
-
 </div>
 
-
 <div class="signal">
-
 <small>MARKET STRUCTURE</small>
-
-<div
-id="structureSignal"
-class="green">
-BULLISH
+<div id="structureSignal" class="green">BULLISH</div>
 </div>
-
-</div>
-
 
 <div class="signal">
-
 <small>FAIR VALUE GAP</small>
-
-<div
-id="fvgSignal"
-class="cyan">
-Scanning...
+<div id="fvgSignal" class="cyan">Scanning...</div>
 </div>
-
-</div>
-
 
 <div class="signal">
-
 <small>LIQUIDITY</small>
-
-<div
-id="liqSignal"
-class="yellow">
-Scanning...
+<div id="liqSignal" class="yellow">Scanning...</div>
 </div>
-
-</div>
-
 
 <div class="signal">
-
 <small>SUPPORT</small>
-
-<div
-id="supportSignal">
-—
+<div id="supportSignal">—</div>
 </div>
-
-</div>
-
 
 <div class="signal">
-
 <small>RESISTANCE</small>
-
-<div
-id="resistanceSignal"
-class="red">
-—
+<div id="resistanceSignal" class="red">—</div>
 </div>
-
-</div>
-
 
 <div class="signal">
-
 <small>CURRENT PRICE</small>
-
-<div
-id="chartPrice"
-class="cyan">
-—
+<div id="chartPrice" class="cyan">—</div>
 </div>
 
 </div>
-
 </div>
-
-</div>
-
 </section>
 
 
-<!-- =====================================================
-3. JOURNAL
-===================================================== -->
+<!-- JOURNAL -->
 
-<section
-id="journal"
-class="page">
+<section id="journal" class="page">
 
 <div class="stats">
 
 <div class="stat">
-
 <small>Total Trades</small>
-
-<strong id="totalTrades">
-0
-</strong>
-
+<strong id="totalTrades">0</strong>
 </div>
 
 <div class="stat">
-
 <small>Win Rate</small>
-
-<strong
-id="winRate"
-class="cyan">
-0%
-</strong>
-
+<strong id="winRate" class="cyan">0%</strong>
 </div>
 
 <div class="stat">
-
 <small>Wins</small>
-
-<strong
-id="wins"
-class="green">
-0
-</strong>
-
+<strong id="wins" class="green">0</strong>
 </div>
 
 <div class="stat">
-
 <small>Losses</small>
-
-<strong
-id="losses"
-class="red">
-0
-</strong>
-
+<strong id="losses" class="red">0</strong>
 </div>
 
 <div class="stat">
-
 <small>Net R</small>
-
-<strong id="netR">
-0R
-</strong>
-
+<strong id="netR">0R</strong>
 </div>
 
 <div class="stat">
-
 <small>Average R:R</small>
-
-<strong
-id="avgRR"
-class="cyan">
-0
-</strong>
-
+<strong id="avgRR" class="cyan">0</strong>
 </div>
 
 <div class="stat">
-
 <small>Best Trade</small>
-
-<strong
-id="bestTrade"
-class="green">
-0R
-</strong>
-
+<strong id="bestTrade" class="green">0R</strong>
 </div>
 
 <div class="stat">
-
 <small>Worst Trade</small>
-
-<strong
-id="worstTrade"
-class="red">
-0R
-</strong>
-
+<strong id="worstTrade" class="red">0R</strong>
 </div>
 
 </div>
@@ -1090,23 +767,16 @@ class="red">
 <div class="card">
 
 <div class="title">
-
 <h2>Add Trade</h2>
-
 <span>TRADE JOURNAL</span>
-
 </div>
-
 
 <div class="formGrid">
 
-
 <div class="field">
-
 <label>Pair</label>
 
 <select id="journalPair">
-
 <option>EUR/USD</option>
 <option>GBP/USD</option>
 <option>USD/JPY</option>
@@ -1114,93 +784,53 @@ class="red">
 <option>BTC/USD</option>
 <option>NAS100</option>
 <option>US30</option>
-
 </select>
-
 </div>
 
-
 <div class="field">
-
 <label>Direction</label>
 
 <select id="journalDirection">
-
 <option>LONG</option>
 <option>SHORT</option>
-
 </select>
-
 </div>
 
-
 <div class="field">
-
 <label>Entry</label>
-
-<input
-id="journalEntry"
-type="number"
-step="any"
->
-
+<input id="journalEntry" type="number" step="any">
 </div>
 
-
 <div class="field">
-
 <label>Stop Loss</label>
-
-<input
-id="journalStop"
-type="number"
-step="any"
->
-
+<input id="journalStop" type="number" step="any">
 </div>
 
-
 <div class="field">
-
 <label>Take Profit</label>
-
-<input
-id="journalTarget"
-type="number"
-step="any"
->
-
+<input id="journalTarget" type="number" step="any">
 </div>
 
-
 <div class="field">
-
 <label>Result</label>
 
 <select id="journalResult">
-
 <option>OPEN</option>
 <option>WIN</option>
 <option>LOSS</option>
-
 </select>
 
 </div>
 
 </div>
 
-
 <div class="actions">
 
-<button
-class="btn primary"
-onclick="addTrade()">
+<button class="btn primary" onclick="addTrade()">
 SAVE TRADE
 </button>
 
-<button
-class="btn"
-onclick="clearJournalForm()">
+<button class="btn" onclick="clearJournalForm()">
 RESET
 </button>
 
@@ -1221,15 +851,12 @@ RESET
 
 </div>
 
-
 <div class="tableWrap">
 
 <table>
 
 <thead>
-
 <tr>
-
 <th>Date</th>
 <th>Pair</th>
 <th>Direction</th>
@@ -1240,76 +867,53 @@ RESET
 <th>Result</th>
 <th>R</th>
 <th></th>
-
 </tr>
-
 </thead>
 
-<tbody id="journalBody">
-
-</tbody>
+<tbody id="journalBody"></tbody>
 
 </table>
 
 </div>
 
-
 <div class="actions">
 
-<button
-class="btn"
-onclick="exportCSV()">
+<button class="btn" onclick="exportCSV()">
 EXPORT CSV
 </button>
 
-<button
-class="btn danger"
-onclick="deleteAllTrades()">
+<button class="btn danger" onclick="deleteAllTrades()">
 DELETE ALL
 </button>
 
 </div>
 
 </div>
-
 </section>
 
 
-<!-- =====================================================
-PERFORMANCE
-===================================================== -->
+<!-- PERFORMANCE -->
 
-<section
-id="performance"
-class="page">
+<section id="performance" class="page">
 
 <div class="card">
 
 <div class="title">
-
 <h2>Performance Curve</h2>
-
 <span>R MULTIPLES</span>
-
 </div>
 
-<div
-id="performanceChart"
-class="performance">
-</div>
+<div id="performanceChart" class="performance"></div>
 
 </div>
 
 <div class="card">
 
 <div class="title">
-
 <h2>Summary</h2>
-
 </div>
 
-<div
-id="performanceSummary"
+<div id="performanceSummary"
 style="
 color:var(--muted);
 font:11px monospace;
@@ -1321,11 +925,8 @@ No trades yet.
 
 </section>
 
-
 <footer>
-
 TRADELAB • EDUCATIONAL TRADING TOOL • NOT FINANCIAL ADVICE
-
 </footer>
 
 </div>
@@ -1339,1399 +940,1366 @@ NAVIGATION
 
 function showPage(page,button){
 
- document
- .querySelectorAll(".page")
- .forEach(p=>{
-   p.classList.remove("active");
- });
+  document.querySelectorAll(".page").forEach(function(p){
+    p.classList.remove("active");
+  });
 
- document
- .getElementById(page)
- .classList.add("active");
+  const selectedPage=document.getElementById(page);
 
- document
- .querySelectorAll(".nav button")
- .forEach(b=>{
-   b.classList.remove("active");
- });
+  if(selectedPage){
+    selectedPage.classList.add("active");
+  }
 
- button.classList.add("active");
+  document.querySelectorAll(".nav button").forEach(function(b){
+    b.classList.remove("active");
+  });
 
- if(page==="performance"){
-   renderPerformance();
- }
+  if(button){
+    button.classList.add("active");
+  }
 
+  if(page==="performance"){
+    renderPerformance();
+  }
+
+  if(page==="analyzer"){
+    setTimeout(function(){
+      resizeChart();
+    },50);
+  }
 }
 
 
 /* =====================================================
-1. CALCULATOR
+CALCULATOR
 ===================================================== */
 
 const calcFields=[
- "balance",
- "riskPct",
- "calcEntry",
- "calcStop",
- "calcTarget"
+  "balance",
+  "riskPct",
+  "calcEntry",
+  "calcStop",
+  "calcTarget"
 ];
-
 
 function money(n){
 
- return "$"+
- n.toLocaleString(undefined,{
-   minimumFractionDigits:2,
-   maximumFractionDigits:2
- });
+  return "$"+Number(n).toLocaleString(undefined,{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
 
 }
-
 
 function calculateRisk(){
 
- const balance=
- parseFloat(
-   document.getElementById("balance").value
- )||0;
+  const balance=parseFloat(
+    document.getElementById("balance").value
+  )||0;
 
- const riskPct=
- parseFloat(
-   document.getElementById("riskPct").value
- )||0;
+  const riskPct=parseFloat(
+    document.getElementById("riskPct").value
+  )||0;
 
- const entry=
- parseFloat(
-   document.getElementById("calcEntry").value
- )||0;
+  const entry=parseFloat(
+    document.getElementById("calcEntry").value
+  )||0;
 
- const stop=
- parseFloat(
-   document.getElementById("calcStop").value
- )||0;
+  const stop=parseFloat(
+    document.getElementById("calcStop").value
+  )||0;
 
- const target=
- parseFloat(
-   document.getElementById("calcTarget").value
- )||0;
+  const target=parseFloat(
+    document.getElementById("calcTarget").value
+  )||0;
 
+  const riskAmount=balance*(riskPct/100);
 
- const riskAmount=
- balance*(riskPct/100);
+  const riskPerUnit=Math.abs(entry-stop);
 
- const riskPerUnit=
- Math.abs(entry-stop);
+  const rewardPerUnit=Math.abs(target-entry);
 
- const rewardPerUnit=
- Math.abs(target-entry);
+  let direction="";
 
+  if(entry>0 && stop<entry && target>entry){
+    direction="long";
+  }
+  else if(entry>0 && stop>entry && target<entry){
+    direction="short";
+  }
 
- let direction="";
+  const badge=document.getElementById("directionBadge");
+  const warning=document.getElementById("calcWarning");
 
+  warning.style.display="none";
 
- if(entry>0 && stop<entry && target>entry)
-   direction="long";
+  if(direction==="long"){
 
- else if(entry>0 && stop>entry && target<entry)
-   direction="short";
+    badge.className="badge long";
+    badge.textContent="▲ LONG POSITION";
 
+  }
+  else if(direction==="short"){
 
- const badge=
- document.getElementById("directionBadge");
+    badge.className="badge short";
+    badge.textContent="▼ SHORT POSITION";
 
- const warning=
- document.getElementById("calcWarning");
+  }
+  else{
 
+    badge.className="badge invalid";
+    badge.textContent="— CHECK LEVELS —";
 
- warning.style.display="none";
+  }
 
+  const valid=direction && riskPerUnit>0;
 
- if(direction==="long"){
+  const positionSize=valid
+    ?riskAmount/riskPerUnit
+    :0;
 
-   badge.className="badge long";
-   badge.textContent="▲ LONG POSITION";
+  const positionValue=positionSize*entry;
 
- }
+  const potentialProfit=positionSize*rewardPerUnit;
 
- else if(direction==="short"){
+  const rr=riskPerUnit>0
+    ?rewardPerUnit/riskPerUnit
+    :0;
 
-   badge.className="badge short";
-   badge.textContent="▼ SHORT POSITION";
+  document.getElementById("riskAmount").textContent=
+    money(riskAmount);
 
- }
+  document.getElementById("positionSize").textContent=
+    positionSize.toLocaleString(undefined,{
+      maximumFractionDigits:4
+    });
 
- else{
+  document.getElementById("positionValue").textContent=
+    money(positionValue);
 
-   badge.className="badge invalid";
-   badge.textContent="— CHECK LEVELS —";
+  document.getElementById("potentialProfit").textContent=
+    money(potentialProfit);
 
- }
+  document.getElementById("rrValue").textContent=
+    "1 : "+rr.toFixed(2);
 
+  let riskWidth=rr>0
+    ?(1/(1+rr))*100
+    :50;
 
- const valid=
- direction &&
- riskPerUnit>0;
+  riskWidth=Math.max(
+    8,
+    Math.min(92,riskWidth)
+  );
 
+  document.getElementById("riskBar").style.width=
+    riskWidth+"%";
 
- const positionSize=
- valid
- ? riskAmount/riskPerUnit
- : 0;
+  document.getElementById("rewardBar").style.width=
+    (100-riskWidth)+"%";
 
+  if(entry && stop && target && !direction){
 
- const positionValue=
- positionSize*entry;
+    warning.style.display="block";
 
+    warning.textContent=
+      "Stop Loss and Take Profit appear to be on the wrong side of the entry.";
 
- const potentialProfit=
- positionSize*rewardPerUnit;
-
-
- const rr=
- riskPerUnit>0
- ? rewardPerUnit/riskPerUnit
- : 0;
-
-
- document.getElementById(
-   "riskAmount"
- ).textContent=money(riskAmount);
-
-
- document.getElementById(
-   "positionSize"
- ).textContent=
- positionSize.toLocaleString(
-   undefined,
-   {maximumFractionDigits:4}
- );
-
-
- document.getElementById(
-   "positionValue"
- ).textContent=
- money(positionValue);
-
-
- document.getElementById(
-   "potentialProfit"
- ).textContent=
- money(potentialProfit);
-
-
- document.getElementById(
-   "rrValue"
- ).textContent=
- "1 : "+rr.toFixed(2);
-
-
- let riskWidth=
- (1/(1+rr))*100;
-
- riskWidth=
- Math.max(
-   8,
-   Math.min(92,riskWidth)
- );
-
-
- document.getElementById(
-   "riskBar"
- ).style.width=
- riskWidth+"%";
-
-
- document.getElementById(
-   "rewardBar"
- ).style.width=
- (100-riskWidth)+"%";
-
-
- if(
-   entry &&
-   stop &&
-   target &&
-   !direction
- ){
-
-   warning.style.display="block";
-
-   warning.textContent=
-   "Stop Loss and Take Profit appear to be on the wrong side of the entry.";
-
- }
-
+  }
 }
 
+calcFields.forEach(function(id){
 
-calcFields.forEach(id=>{
-
- document
- .getElementById(id)
- .addEventListener(
-   "input",
-   calculateRisk
- );
+  document.getElementById(id).addEventListener(
+    "input",
+    calculateRisk
+  );
 
 });
 
 
 /* =====================================================
-2. MARKET ANALYZER
+MARKET ANALYZER
 ===================================================== */
 
-const chart=
-document.getElementById("chart");
-
-const ctx=
-chart.getContext("2d");
+const chart=document.getElementById("chart");
+const ctx=chart.getContext("2d");
 
 let candles=[];
 
 let tools={
- fvg:false,
- liquidity:false,
- support:false,
- resistance:false,
- bos:false
+  fvg:false,
+  liquidity:false,
+  support:false,
+  resistance:false,
+  bos:false
 };
 
 
 function resizeChart(){
 
- const rect=
- chart.getBoundingClientRect();
+  if(!chart) return;
 
- const ratio=
- window.devicePixelRatio||1;
+  const rect=chart.getBoundingClientRect();
 
- chart.width=
- rect.width*ratio;
+  const ratio=window.devicePixelRatio||1;
 
- chart.height=
- rect.height*ratio;
+  chart.width=Math.max(1,rect.width*ratio);
+  chart.height=Math.max(1,rect.height*ratio);
 
- ctx.setTransform(
-   ratio,0,0,ratio,0,0
- );
+  ctx.setTransform(
+    ratio,
+    0,
+    0,
+    ratio,
+    0,
+    0
+  );
 
- drawChart();
-
+  drawChart();
 }
 
 
 function generateCandles(){
 
- candles=[];
+  candles=[];
 
- let price=1.1500;
+  let price=1.1500;
 
- for(let i=0;i<90;i++){
+  for(let i=0;i<90;i++){
 
-   const movement=
-     (Math.random()-.43)*.002;
+    const movement=
+      (Math.random()-.43)*.002;
 
-   const open=price;
+    const open=price;
 
-   const close=
-     price+movement;
+    const close=price+movement;
 
-   const high=
-     Math.max(open,close)+
-     Math.random()*.0008;
+    const high=
+      Math.max(open,close)+
+      Math.random()*.0008;
 
-   const low=
-     Math.min(open,close)-
-     Math.random()*.0008;
+    const low=
+      Math.min(open,close)-
+      Math.random()*.0008;
 
-   candles.push({
-     open,
-     high,
-     low,
-     close
-   });
+    candles.push({
+      open:open,
+      high:high,
+      low:low,
+      close:close
+    });
 
-   price=close;
-
- }
+    price=close;
+  }
 
 }
 
 
 function getRange(){
 
- return{
+  return {
+    max:Math.max(
+      ...candles.map(function(c){
+        return c.high;
+      })
+    ),
 
-   max:Math.max(
-     ...candles.map(c=>c.high)
-   ),
-
-   min:Math.min(
-     ...candles.map(c=>c.low)
-   )
-
- };
+    min:Math.min(
+      ...candles.map(function(c){
+        return c.low;
+      })
+    )
+  };
 
 }
 
 
 function priceY(price,range,height){
 
- return height-
- (
-   (price-range.min)/
-   (range.max-range.min)
- )*height;
+  const difference=range.max-range.min;
 
+  if(difference===0){
+    return height/2;
+  }
+
+  return height-
+    (
+      (price-range.min)/
+      difference
+    )*height;
 }
 
 
 function drawChart(){
 
- if(!candles.length)return;
+  if(!candles.length)return;
 
- const width=chart.clientWidth;
- const height=chart.clientHeight;
+  const width=chart.clientWidth;
+  const height=chart.clientHeight;
 
- ctx.clearRect(
-   0,0,width,height
- );
+  if(width<=0 || height<=0)return;
 
- const range=getRange();
+  ctx.clearRect(
+    0,
+    0,
+    width,
+    height
+  );
 
-
- /* GRID */
-
- ctx.strokeStyle="#17222e";
- ctx.lineWidth=1;
-
- for(let i=1;i<8;i++){
-
-   const y=i*height/8;
-
-   ctx.beginPath();
-   ctx.moveTo(0,y);
-   ctx.lineTo(width,y);
-   ctx.stroke();
-
- }
-
- for(let i=1;i<10;i++){
-
-   const x=i*width/10;
-
-   ctx.beginPath();
-   ctx.moveTo(x,0);
-   ctx.lineTo(x,height);
-   ctx.stroke();
-
- }
+  const range=getRange();
 
 
- /* CANDLES */
+  /* GRID */
 
- const slot=
- width/candles.length;
+  ctx.strokeStyle="#17222e";
+  ctx.lineWidth=1;
 
- const candleWidth=
- slot*.65;
+  for(let i=1;i<8;i++){
 
+    const y=i*height/8;
 
- candles.forEach((c,i)=>{
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(width,y);
+    ctx.stroke();
 
-   const x=
-     i*slot+
-     slot/2;
+  }
 
-   const openY=
-     priceY(c.open,range,height);
+  for(let i=1;i<10;i++){
 
-   const closeY=
-     priceY(c.close,range,height);
+    const x=i*width/10;
 
-   const highY=
-     priceY(c.high,range,height);
+    ctx.beginPath();
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,height);
+    ctx.stroke();
 
-   const lowY=
-     priceY(c.low,range,height);
-
-   const bullish=
-     c.close>=c.open;
+  }
 
 
-   ctx.strokeStyle=
-     bullish
-     ? "#42d392"
-     : "#f16d62";
+  /* CANDLES */
 
-   ctx.fillStyle=
-     bullish
-     ? "#42d392"
-     : "#f16d62";
+  const slot=width/candles.length;
+  const candleWidth=slot*.65;
+
+  candles.forEach(function(c,i){
+
+    const x=i*slot+slot/2;
+
+    const openY=priceY(
+      c.open,
+      range,
+      height
+    );
+
+    const closeY=priceY(
+      c.close,
+      range,
+      height
+    );
+
+    const highY=priceY(
+      c.high,
+      range,
+      height
+    );
+
+    const lowY=priceY(
+      c.low,
+      range,
+      height
+    );
+
+    const bullish=c.close>=c.open;
+
+    ctx.strokeStyle=
+      bullish
+      ?"#42d392"
+      :"#f16d62";
+
+    ctx.fillStyle=
+      bullish
+      ?"#42d392"
+      :"#f16d62";
+
+    ctx.beginPath();
+
+    ctx.moveTo(x,highY);
+    ctx.lineTo(x,lowY);
+
+    ctx.stroke();
+
+    ctx.fillRect(
+      x-candleWidth/2,
+      Math.min(openY,closeY),
+      candleWidth,
+      Math.max(
+        2,
+        Math.abs(closeY-openY)
+      )
+    );
+
+  });
 
 
-   ctx.beginPath();
-
-   ctx.moveTo(x,highY);
-   ctx.lineTo(x,lowY);
-
-   ctx.stroke();
-
-
-   ctx.fillRect(
-     x-candleWidth/2,
-     Math.min(openY,closeY),
-     candleWidth,
-     Math.max(
-       2,
-       Math.abs(closeY-openY)
-     )
-   );
-
- });
+  drawTools(
+    range,
+    width,
+    height
+  );
 
 
- drawTools(
-   range,
-   width,
-   height
- );
+  const last=candles[candles.length-1].close;
 
-
- const last=
- candles[candles.length-1].close;
-
- document.getElementById(
-   "chartPrice"
- ).textContent=
- last.toFixed(5);
-
+  document.getElementById("chartPrice").textContent=
+    last.toFixed(5);
 }
 
+
+/* =====================================================
+FVG
+===================================================== */
 
 function findFVG(){
 
- const gaps=[];
+  const gaps=[];
 
- for(
-   let i=2;
-   i<candles.length;
-   i++
- ){
+  for(let i=2;i<candles.length;i++){
 
-   const first=
-     candles[i-2];
+    const first=candles[i-2];
+    const third=candles[i];
 
-   const third=
-     candles[i];
+    if(third.low>first.high){
 
+      gaps.push({
+        type:"bullish",
+        top:third.low,
+        bottom:first.high,
+        index:i
+      });
 
-   if(third.low>first.high){
+    }
 
-     gaps.push({
-       type:"bullish",
-       top:third.low,
-       bottom:first.high,
-       index:i
-     });
+    if(third.high<first.low){
 
-   }
+      gaps.push({
+        type:"bearish",
+        top:first.low,
+        bottom:third.high,
+        index:i
+      });
 
+    }
 
-   if(third.high<first.low){
+  }
 
-     gaps.push({
-       type:"bearish",
-       top:first.low,
-       bottom:third.high,
-       index:i
-     });
-
-   }
-
- }
-
- return gaps;
-
+  return gaps;
 }
 
 
-function drawFVG(
- range,
- width,
- height
-){
+function drawFVG(range,width,height){
 
- const gaps=
- findFVG();
+  const gaps=findFVG();
 
- gaps.slice(-5).forEach(g=>{
+  gaps.slice(-5).forEach(function(g){
 
-   const x=
-     g.index*
-     width/candles.length;
+    const x=
+      g.index*
+      width/candles.length;
 
-   const w=
-     width/candles.length*3;
+    const w=
+      width/candles.length*3;
 
-   const top=
-     priceY(
-       g.top,
-       range,
-       height
-     );
+    const top=priceY(
+      g.top,
+      range,
+      height
+    );
 
-   const bottom=
-     priceY(
-       g.bottom,
-       range,
-       height
-     );
+    const bottom=priceY(
+      g.bottom,
+      range,
+      height
+    );
 
+    ctx.fillStyle=
+      g.type==="bullish"
+      ?"rgba(63,216,198,.16)"
+      :"rgba(241,109,98,.16)";
 
-   ctx.fillStyle=
-     g.type==="bullish"
-     ?"rgba(63,216,198,.16)"
-     :"rgba(241,109,98,.16)";
+    ctx.fillRect(
+      x,
+      top,
+      w,
+      Math.max(1,bottom-top)
+    );
 
+    ctx.strokeStyle=
+      g.type==="bullish"
+      ?"#3fd8c6"
+      :"#f16d62";
 
-   ctx.fillRect(
-     x,
-     top,
-     w,
-     bottom-top
-   );
+    ctx.strokeRect(
+      x,
+      top,
+      w,
+      Math.max(1,bottom-top)
+    );
 
+  });
 
-   ctx.strokeStyle=
-     g.type==="bullish"
-     ?"#3fd8c6"
-     :"#f16d62";
-
-
-   ctx.strokeRect(
-     x,
-     top,
-     w,
-     bottom-top
-   );
-
- });
-
-
- document.getElementById(
-   "fvgSignal"
- ).textContent=
- gaps.length
- ?(
-   gaps[gaps.length-1].type===
-   "bullish"
-   ?"BULLISH FVG"
-   :"BEARISH FVG"
- )
- :"NO FVG FOUND";
-
+  document.getElementById("fvgSignal").textContent=
+    gaps.length
+    ?(
+      gaps[gaps.length-1].type==="bullish"
+      ?"BULLISH FVG"
+      :"BEARISH FVG"
+    )
+    :"NO FVG FOUND";
 }
 
+
+/* =====================================================
+LIQUIDITY
+===================================================== */
 
 function findLiquidity(){
 
- const highs=[];
- const lows=[];
+  const highs=[];
+  const lows=[];
 
- for(
-   let i=2;
-   i<candles.length-2;
-   i++
- ){
+  for(let i=2;i<candles.length-2;i++){
 
-   if(
-     candles[i].high>
-     candles[i-1].high &&
-     candles[i].high>
-     candles[i+1].high
-   ){
+    if(
+      candles[i].high>candles[i-1].high &&
+      candles[i].high>candles[i+1].high
+    ){
 
-     highs.push(
-       candles[i].high
-     );
+      highs.push(candles[i].high);
 
-   }
+    }
 
+    if(
+      candles[i].low<candles[i-1].low &&
+      candles[i].low<candles[i+1].low
+    ){
 
-   if(
-     candles[i].low<
-     candles[i-1].low &&
-     candles[i].low<
-     candles[i+1].low
-   ){
+      lows.push(candles[i].low);
 
-     lows.push(
-       candles[i].low
-     );
+    }
 
-   }
+  }
 
- }
-
- return{
-   highs,
-   lows
- };
-
+  return {
+    highs:highs,
+    lows:lows
+  };
 }
 
 
-function drawLiquidity(
- range,
- width,
- height
-){
+function drawLiquidity(range,width,height){
 
- const liq=
- findLiquidity();
+  const liq=findLiquidity();
 
- ctx.setLineDash([
-   6,
-   5
- ]);
+  ctx.setLineDash([6,5]);
 
- liq.highs.slice(-3)
- .forEach(level=>{
+  liq.highs.slice(-3).forEach(function(level){
 
-   const y=
-     priceY(
-       level,
-       range,
-       height
-     );
+    const y=priceY(
+      level,
+      range,
+      height
+    );
 
-   ctx.strokeStyle="#e8c15a";
+    ctx.strokeStyle="#e8c15a";
 
-   ctx.beginPath();
+    ctx.beginPath();
 
-   ctx.moveTo(0,y);
-   ctx.lineTo(width,y);
+    ctx.moveTo(0,y);
+    ctx.lineTo(width,y);
 
-   ctx.stroke();
+    ctx.stroke();
 
- });
+  });
 
+  liq.lows.slice(-3).forEach(function(level){
 
- liq.lows.slice(-3)
- .forEach(level=>{
+    const y=priceY(
+      level,
+      range,
+      height
+    );
 
-   const y=
-     priceY(
-       level,
-       range,
-       height
-     );
+    ctx.strokeStyle="#e8c15a";
 
-   ctx.strokeStyle="#e8c15a";
+    ctx.beginPath();
 
-   ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(width,y);
 
-   ctx.moveTo(0,y);
-   ctx.lineTo(width,y);
+    ctx.stroke();
 
-   ctx.stroke();
+  });
 
- });
+  ctx.setLineDash([]);
 
-
- ctx.setLineDash([]);
-
-
- document.getElementById(
-   "liqSignal"
- ).textContent=
- liq.highs.length+
- " highs / "+
- liq.lows.length+
- " lows";
-
+  document.getElementById("liqSignal").textContent=
+    liq.highs.length+
+    " highs / "+
+    liq.lows.length+
+    " lows";
 }
 
 
-function drawSupport(
- range,
- width,
- height
-){
+/* =====================================================
+SUPPORT
+===================================================== */
 
- const levels=
- candles
- .map(c=>c.low)
- .sort((a,b)=>a-b);
+function drawSupport(range,width,height){
 
- const level=
- levels[
-   Math.floor(
-     levels.length*.15
-   )
- ];
+  const levels=candles
+    .map(function(c){
+      return c.low;
+    })
+    .sort(function(a,b){
+      return a-b;
+    });
 
+  const level=
+    levels[
+      Math.floor(levels.length*.15)
+    ];
 
- const y=
- priceY(
-   level,
-   range,
-   height
- );
+  const y=priceY(
+    level,
+    range,
+    height
+  );
 
+  ctx.strokeStyle="#42d392";
 
- ctx.strokeStyle="#42d392";
+  ctx.setLineDash([10,6]);
 
- ctx.setLineDash([
-   10,
-   6
- ]);
+  ctx.beginPath();
 
- ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(width,y);
 
- ctx.moveTo(0,y);
- ctx.lineTo(width,y);
+  ctx.stroke();
 
- ctx.stroke();
+  ctx.setLineDash([]);
 
- ctx.setLineDash([]);
-
-
- document.getElementById(
-   "supportSignal"
- ).textContent=
- level.toFixed(5);
-
+  document.getElementById("supportSignal").textContent=
+    level.toFixed(5);
 }
 
 
-function drawResistance(
- range,
- width,
- height
-){
+/* =====================================================
+RESISTANCE
+===================================================== */
 
- const levels=
- candles
- .map(c=>c.high)
- .sort((a,b)=>a-b);
+function drawResistance(range,width,height){
 
- const level=
- levels[
-   Math.floor(
-     levels.length*.85
-   )
- ];
+  const levels=candles
+    .map(function(c){
+      return c.high;
+    })
+    .sort(function(a,b){
+      return a-b;
+    });
 
+  const level=
+    levels[
+      Math.floor(levels.length*.85)
+    ];
 
- const y=
- priceY(
-   level,
-   range,
-   height
- );
+  const y=priceY(
+    level,
+    range,
+    height
+  );
 
+  ctx.strokeStyle="#f16d62";
 
- ctx.strokeStyle="#f16d62";
+  ctx.setLineDash([10,6]);
 
- ctx.setLineDash([
-   10,
-   6
- ]);
+  ctx.beginPath();
 
- ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(width,y);
 
- ctx.moveTo(0,y);
- ctx.lineTo(width,y);
+  ctx.stroke();
 
- ctx.stroke();
+  ctx.setLineDash([]);
 
- ctx.setLineDash([]);
-
-
- document.getElementById(
-   "resistanceSignal"
- ).textContent=
- level.toFixed(5);
-
+  document.getElementById("resistanceSignal").textContent=
+    level.toFixed(5);
 }
 
+
+/* =====================================================
+BOS
+===================================================== */
 
 function drawBOS(){
 
- const recent=
-   candles.slice(-20);
+  const recent=candles.slice(-20);
 
- const oldHigh=
-   Math.max(
-     ...recent
-       .slice(0,10)
-       .map(c=>c.high)
-   );
+  const oldHigh=Math.max(
+    ...recent
+      .slice(0,10)
+      .map(function(c){
+        return c.high;
+      })
+  );
 
- const newHigh=
-   Math.max(
-     ...recent
-       .slice(10)
-       .map(c=>c.high)
-   );
+  const newHigh=Math.max(
+    ...recent
+      .slice(10)
+      .map(function(c){
+        return c.high;
+      })
+  );
+
+  const oldLow=Math.min(
+    ...recent
+      .slice(0,10)
+      .map(function(c){
+        return c.low;
+      })
+  );
+
+  const newLow=Math.min(
+    ...recent
+      .slice(10)
+      .map(function(c){
+        return c.low;
+      })
+  );
+
+  if(newHigh>oldHigh){
+
+    document.getElementById("structureSignal").textContent=
+      "BULLISH BOS";
+
+    document.getElementById("trendText").textContent=
+      "BULLISH";
+
+    document.getElementById("trendText").className=
+      "green";
+
+  }
+  else if(newLow<oldLow){
+
+    document.getElementById("structureSignal").textContent=
+      "BEARISH BOS";
+
+    document.getElementById("trendText").textContent=
+      "BEARISH";
+
+    document.getElementById("trendText").className=
+      "red";
+
+  }
+  else{
+
+    document.getElementById("structureSignal").textContent=
+      "RANGE";
+
+    document.getElementById("trendText").textContent=
+      "RANGE";
+
+    document.getElementById("trendText").className=
+      "yellow";
+
+  }
+}
 
 
- if(newHigh>oldHigh){
+/* =====================================================
+DRAW TOOLS
+===================================================== */
 
-   document.getElementById(
-     "structureSignal"
-   ).textContent=
-   "BULLISH BOS";
+function drawTools(range,width,height){
 
-   document.getElementById(
-     "trendText"
-   ).textContent=
-   "BULLISH";
+  if(tools.fvg){
+    drawFVG(
+      range,
+      width,
+      height
+    );
+  }
 
- }else{
+  if(tools.liquidity){
+    drawLiquidity(
+      range,
+      width,
+      height
+    );
+  }
 
-   document.getElementById(
-     "structureSignal"
-   ).textContent=
-   "RANGE";
+  if(tools.support){
+    drawSupport(
+      range,
+      width,
+      height
+    );
+  }
 
-   document.getElementById(
-     "trendText"
-   ).textContent=
-   "RANGE";
+  if(tools.resistance){
+    drawResistance(
+      range,
+      width,
+      height
+    );
+  }
 
- }
+  if(tools.bos){
+    drawBOS();
+  }
 
 }
 
 
-function drawTools(
- range,
- width,
- height
-){
-
- if(tools.fvg)
-   drawFVG(
-     range,
-     width,
-     height
-   );
-
- if(tools.liquidity)
-   drawLiquidity(
-     range,
-     width,
-     height
-   );
-
- if(tools.support)
-   drawSupport(
-     range,
-     width,
-     height
-   );
-
- if(tools.resistance)
-   drawResistance(
-     range,
-     width,
-     height
-   );
-
- if(tools.bos)
-   drawBOS();
-
-}
-
+/* =====================================================
+TOOL BUTTONS
+===================================================== */
 
 function toggleTool(tool){
 
- tools[tool]=
- !tools[tool];
+  tools[tool]=!tools[tool];
 
- const ids={
-   fvg:"fvgTool",
-   liquidity:"liqTool",
-   support:"supTool",
-   resistance:"resTool",
-   bos:"bosTool"
- };
+  const ids={
+    fvg:"fvgTool",
+    liquidity:"liqTool",
+    support:"supTool",
+    resistance:"resTool",
+    bos:"bosTool"
+  };
 
- document
- .getElementById(ids[tool])
- .classList.toggle(
-   "active",
-   tools[tool]
- );
+  const button=document.getElementById(
+    ids[tool]
+  );
 
- drawChart();
+  if(button){
 
+    button.classList.toggle(
+      "active",
+      tools[tool]
+    );
+
+  }
+
+  drawChart();
 }
 
 
-document.getElementById(
- "pairSelect"
-).addEventListener(
- "change",
- function(){
+/* =====================================================
+PAIR
+===================================================== */
 
-   document.getElementById(
-     "chartPair"
-   ).textContent=this.value;
+document.getElementById("pairSelect")
+.addEventListener(
+  "change",
+  function(){
 
-   generateCandles();
+    document.getElementById(
+      "chartPair"
+    ).textContent=this.value;
 
-   drawChart();
+    generateCandles();
 
- }
-);
-
-
-document.getElementById(
- "timeSelect"
-).addEventListener(
- "change",
- function(){
-
-   document.getElementById(
-     "chartTime"
-   ).textContent=
-   this.value+
-   " • Market Analyzer";
-
- }
+    drawChart();
+  }
 );
 
 
 /* =====================================================
-3. JOURNAL
+TIMEFRAME
 ===================================================== */
 
-let trades=
-JSON.parse(
- localStorage.getItem(
-   "tradelabTrades"
- )||"[]"
+document.getElementById("timeSelect")
+.addEventListener(
+  "change",
+  function(){
+
+    document.getElementById(
+      "chartTime"
+    ).textContent=
+      this.value+
+      " • Market Analyzer";
+
+  }
 );
+
+
+/* =====================================================
+TRADING JOURNAL
+===================================================== */
+
+let trades=[];
+
+try{
+
+  trades=JSON.parse(
+    localStorage.getItem(
+      "tradelabTrades"
+    )||"[]"
+  );
+
+  if(!Array.isArray(trades)){
+    trades=[];
+  }
+
+}
+catch(error){
+
+  trades=[];
+
+}
 
 
 function saveTrades(){
 
- localStorage.setItem(
-   "tradelabTrades",
-   JSON.stringify(trades)
- );
+  try{
 
+    localStorage.setItem(
+      "tradelabTrades",
+      JSON.stringify(trades)
+    );
+
+  }
+  catch(error){
+
+    alert(
+      "Could not save trades on this browser."
+    );
+
+  }
 }
 
+
+/* =====================================================
+ADD TRADE
+===================================================== */
 
 function addTrade(){
 
- const pair=
- document.getElementById(
-   "journalPair"
- ).value;
+  const pair=document.getElementById(
+    "journalPair"
+  ).value;
 
- const direction=
- document.getElementById(
-   "journalDirection"
- ).value;
+  const direction=document.getElementById(
+    "journalDirection"
+  ).value;
 
- const entry=
- parseFloat(
-   document.getElementById(
-     "journalEntry"
-   ).value
- );
+  const entry=parseFloat(
+    document.getElementById(
+      "journalEntry"
+    ).value
+  );
 
- const stop=
- parseFloat(
-   document.getElementById(
-     "journalStop"
-   ).value
- );
+  const stop=parseFloat(
+    document.getElementById(
+      "journalStop"
+    ).value
+  );
 
- const target=
- parseFloat(
-   document.getElementById(
-     "journalTarget"
-   ).value
- );
+  const target=parseFloat(
+    document.getElementById(
+      "journalTarget"
+    ).value
+  );
 
- const result=
- document.getElementById(
-   "journalResult"
- ).value;
+  const result=document.getElementById(
+    "journalResult"
+  ).value;
 
 
- if(
-   !entry ||
-   !stop ||
-   !target
- ){
+  if(
+    !Number.isFinite(entry) ||
+    !Number.isFinite(stop) ||
+    !Number.isFinite(target)
+  ){
 
-   alert(
-     "Enter Entry, Stop Loss and Take Profit."
-   );
+    alert(
+      "Enter Entry, Stop Loss and Take Profit."
+    );
 
-   return;
-
- }
-
-
- let risk;
- let reward;
+    return;
+  }
 
 
- if(direction==="LONG"){
-
-   risk=entry-stop;
-   reward=target-entry;
-
- }else{
-
-   risk=stop-entry;
-   reward=entry-target;
-
- }
+  let risk;
+  let reward;
 
 
- if(
-   risk<=0 ||
-   reward<=0
- ){
+  if(direction==="LONG"){
 
-   alert(
-     "Check your trade levels."
-   );
+    risk=entry-stop;
+    reward=target-entry;
 
-   return;
+  }
+  else{
 
- }
+    risk=stop-entry;
+    reward=entry-target;
 
-
- const rr=
- reward/risk;
+  }
 
 
- let r=0;
+  if(
+    risk<=0 ||
+    reward<=0
+  ){
 
- if(result==="WIN")
-   r=rr;
+    alert(
+      "Check your trade levels."
+    );
 
- if(result==="LOSS")
-   r=-1;
-
-
- trades.unshift({
-
-   id:Date.now(),
-
-   date:
-     new Date()
-     .toLocaleDateString(),
-
-   pair,
-   direction,
-   entry,
-   stop,
-   target,
-   rr,
-   result,
-   r
-
- });
+    return;
+  }
 
 
- saveTrades();
+  const rr=reward/risk;
 
- clearJournalForm();
+  let r=0;
 
- updateJournal();
+  if(result==="WIN"){
+    r=rr;
+  }
 
- alert(
-   "Trade saved."
- );
+  if(result==="LOSS"){
+    r=-1;
+  }
+
+
+  trades.unshift({
+
+    id:Date.now(),
+
+    date:new Date().toLocaleDateString(),
+
+    pair:pair,
+
+    direction:direction,
+
+    entry:entry,
+
+    stop:stop,
+
+    target:target,
+
+    rr:rr,
+
+    result:result,
+
+    r:r
+
+  });
+
+
+  saveTrades();
+
+  clearJournalForm();
+
+  updateJournal();
+
+  alert("Trade saved.");
 
 }
 
+
+/* =====================================================
+RESET FORM
+===================================================== */
 
 function clearJournalForm(){
 
- document.getElementById(
-   "journalEntry"
- ).value="";
+  document.getElementById(
+    "journalEntry"
+  ).value="";
 
- document.getElementById(
-   "journalStop"
- ).value="";
+  document.getElementById(
+    "journalStop"
+  ).value="";
 
- document.getElementById(
-   "journalTarget"
- ).value="";
+  document.getElementById(
+    "journalTarget"
+  ).value="";
 
- document.getElementById(
-   "journalResult"
- ).value="OPEN";
+  document.getElementById(
+    "journalResult"
+  ).value="OPEN";
 
 }
 
+
+/* =====================================================
+UPDATE JOURNAL
+===================================================== */
 
 function updateJournal(){
 
- const total=
- trades.length;
+  const total=trades.length;
 
- const wins=
- trades.filter(
-   t=>t.result==="WIN"
- ).length;
+  const wins=trades.filter(
+    function(t){
+      return t.result==="WIN";
+    }
+  ).length;
 
- const losses=
- trades.filter(
-   t=>t.result==="LOSS"
- ).length;
+  const losses=trades.filter(
+    function(t){
+      return t.result==="LOSS";
+    }
+  ).length;
 
- const closed=
- wins+losses;
+  const closed=wins+losses;
 
- const winRate=
- closed
- ? wins/closed*100
- : 0;
+  const winRate=closed
+    ?wins/closed*100
+    :0;
 
- const netR=
- trades.reduce(
-   (sum,t)=>
-     sum+(Number(t.r)||0),
-   0
- );
+  const netR=trades.reduce(
+    function(sum,t){
+      return sum+(Number(t.r)||0);
+    },
+    0
+  );
 
- const avgRR=
- total
- ? trades.reduce(
-     (sum,t)=>
-       sum+(Number(t.rr)||0),
-     0
-   )/total
- : 0;
+  const avgRR=total
+    ?trades.reduce(
+        function(sum,t){
+          return sum+(Number(t.rr)||0);
+        },
+        0
+      )/total
+    :0;
 
- const best=
- total
- ? Math.max(
-     ...trades.map(
-       t=>Number(t.r)||0
-     )
-   )
- : 0;
+  const best=total
+    ?Math.max(
+        ...trades.map(
+          function(t){
+            return Number(t.r)||0;
+          }
+        )
+      )
+    :0;
 
- const worst=
- total
- ? Math.min(
-     ...trades.map(
-       t=>Number(t.r)||0
-     )
-   )
- : 0;
-
-
- document.getElementById(
-   "totalTrades"
- ).textContent=total;
-
- document.getElementById(
-   "wins"
- ).textContent=wins;
-
- document.getElementById(
-   "losses"
- ).textContent=losses;
-
- document.getElementById(
-   "winRate"
- ).textContent=
- winRate.toFixed(1)+"%";
-
- document.getElementById(
-   "netR"
- ).textContent=
- (netR>=0?"+":"")+
- netR.toFixed(2)+"R";
-
- document.getElementById(
-   "netR"
- ).className=
- netR>=0
- ?"green"
- :"red";
-
- document.getElementById(
-   "avgRR"
- ).textContent=
- avgRR.toFixed(2);
-
- document.getElementById(
-   "bestTrade"
- ).textContent=
- (best>=0?"+":"")+
- best.toFixed(2)+"R";
-
- document.getElementById(
-   "worstTrade"
- ).textContent=
- worst.toFixed(2)+"R";
+  const worst=total
+    ?Math.min(
+        ...trades.map(
+          function(t){
+            return Number(t.r)||0;
+          }
+        )
+      )
+    :0;
 
 
- renderJournal();
+  document.getElementById(
+    "totalTrades"
+  ).textContent=total;
 
- renderPerformance();
+  document.getElementById(
+    "wins"
+  ).textContent=wins;
+
+  document.getElementById(
+    "losses"
+  ).textContent=losses;
+
+  document.getElementById(
+    "winRate"
+  ).textContent=
+    winRate.toFixed(1)+"%";
+
+  const netElement=document.getElementById(
+    "netR"
+  );
+
+  netElement.textContent=
+    (netR>=0?"+":"")+
+    netR.toFixed(2)+"R";
+
+  netElement.className=
+    netR>=0
+    ?"green"
+    :"red";
+
+  document.getElementById(
+    "avgRR"
+  ).textContent=
+    avgRR.toFixed(2);
+
+  document.getElementById(
+    "bestTrade"
+  ).textContent=
+    (best>=0?"+":"")+
+    best.toFixed(2)+"R";
+
+  document.getElementById(
+    "worstTrade"
+  ).textContent=
+    worst.toFixed(2)+"R";
+
+
+  renderJournal();
+
+  renderPerformance();
 
 }
 
+
+/* =====================================================
+RENDER JOURNAL
+===================================================== */
 
 function renderJournal(){
 
- const body=
- document.getElementById(
-   "journalBody"
- );
+  const body=document.getElementById(
+    "journalBody"
+  );
 
- document.getElementById(
-   "tradeCount"
- ).textContent=
- trades.length+
- " TRADE"+
- (trades.length===1?"":"S");
-
-
- if(!trades.length){
-
-   body.innerHTML=`
-   <tr>
-   <td colspan="10" class="empty">
-   No trades saved yet.
-   </td>
-   </tr>`;
-
-   return;
-
- }
+  document.getElementById(
+    "tradeCount"
+  ).textContent=
+    trades.length+
+    " TRADE"+
+    (trades.length===1?"":"S");
 
 
- body.innerHTML="";
+  if(!trades.length){
+
+    body.innerHTML=`
+      <tr>
+        <td colspan="10" class="empty">
+          No trades saved yet.
+        </td>
+      </tr>
+    `;
+
+    return;
+  }
 
 
- trades.forEach(t=>{
-
-   const row=
-   document.createElement("tr");
+  body.innerHTML="";
 
 
-   const directionClass=
-   t.direction==="LONG"
-   ?"green"
-   :"red";
+  trades.forEach(function(t){
+
+    const row=document.createElement("tr");
+
+    const directionClass=
+      t.direction==="LONG"
+      ?"green"
+      :"red";
+
+    const resultClass=
+      t.result==="WIN"
+      ?"green"
+      :t.result==="LOSS"
+      ?"red"
+      :"yellow";
+
+    const rClass=
+      Number(t.r)>0
+      ?"green"
+      :Number(t.r)<0
+      ?"red"
+      :"yellow";
 
 
-   const resultClass=
-   t.result==="WIN"
-   ?"green"
-   :t.result==="LOSS"
-   ?"red"
-   :"yellow";
+    row.innerHTML=`
 
+      <td>${t.date}</td>
 
-   const rClass=
-   t.r>0
-   ?"green"
-   :t.r<0
-   ?"red"
-   :"yellow";
+      <td>${t.pair}</td>
 
+      <td class="${directionClass}">
+        ${t.direction}
+      </td>
 
-   row.innerHTML=`
+      <td>${t.entry}</td>
 
-   <td>${t.date}</td>
+      <td>${t.stop}</td>
 
-   <td>${t.pair}</td>
+      <td>${t.target}</td>
 
-   <td class="${directionClass}">
-   ${t.direction}
-   </td>
+      <td>
+        1:${Number(t.rr).toFixed(2)}
+      </td>
 
-   <td>${t.entry}</td>
+      <td class="${resultClass}">
+        ${t.result}
+      </td>
 
-   <td>${t.stop}</td>
+      <td class="${rClass}">
+        ${Number(t.r)>0?"+":""}
+        ${Number(t.r).toFixed(2)}R
+      </td>
 
-   <td>${t.target}</td>
+      <td>
+        <button
+          class="btn danger"
+          onclick="deleteTrade(${t.id})">
+          ×
+        </button>
+      </td>
 
-   <td>
-   1:${Number(t.rr).toFixed(2)}
-   </td>
+    `;
 
-   <td class="${resultClass}">
-   ${t.result}
-   </td>
+    body.appendChild(row);
 
-   <td class="${rClass}">
-   ${t.r>0?"+":""}
-   ${Number(t.r).toFixed(2)}R
-   </td>
-
-   <td>
-
-   <button
-   class="btn danger"
-   onclick="deleteTrade(${t.id})">
-   ×
-   </button>
-
-   </td>
-
-   `;
-
-
-   body.appendChild(row);
-
- });
+  });
 
 }
 
+
+/* =====================================================
+DELETE ONE TRADE
+===================================================== */
 
 function deleteTrade(id){
 
- trades=
- trades.filter(
-   t=>t.id!==id
- );
+  trades=trades.filter(
+    function(t){
+      return t.id!==id;
+    }
+  );
 
- saveTrades();
+  saveTrades();
 
- updateJournal();
+  updateJournal();
 
 }
 
 
+/* =====================================================
+DELETE ALL
+===================================================== */
+
 function deleteAllTrades(){
 
- if(!trades.length)
-   return;
+  if(!trades.length){
+    return;
+  }
 
- if(
-   !confirm(
-     "Delete all trades?"
-   )
- )
- return;
+  if(
+    !confirm(
+      "Delete all trades?"
+    )
+  ){
+    return;
+  }
 
- trades=[];
+  trades=[];
 
- saveTrades();
+  saveTrades();
 
- updateJournal();
+  updateJournal();
 
 }
 
@@ -2742,107 +2310,118 @@ PERFORMANCE
 
 function renderPerformance(){
 
- const box=
- document.getElementById(
-   "performanceChart"
- );
+  const box=document.getElementById(
+    "performanceChart"
+  );
 
- box.innerHTML="";
-
-
- if(!trades.length){
-
-   document.getElementById(
-     "performanceSummary"
-   ).textContent=
-   "No trades yet.";
-
-   return;
-
- }
+  box.innerHTML="";
 
 
- let running=0;
+  if(!trades.length){
 
- const curve=[];
+    document.getElementById(
+      "performanceSummary"
+    ).textContent=
+      "No trades yet.";
 
-
- [...trades]
- .reverse()
- .forEach(t=>{
-
-   running+=
-   Number(t.r)||0;
-
-   curve.push(running);
-
- });
+    return;
+  }
 
 
- const max=
- Math.max(...curve,0);
+  let running=0;
 
- const min=
- Math.min(...curve,0);
-
- const range=
- Math.max(1,max-min);
+  const curve=[];
 
 
- curve.forEach(v=>{
+  [...trades]
+  .reverse()
+  .forEach(function(t){
 
-   const bar=
-   document.createElement("div");
+    running+=Number(t.r)||0;
 
-   bar.className="bar";
+    curve.push(running);
 
-   bar.style.height=
-   Math.max(
-     4,
-     ((v-min)/range)*100
-   )+"%";
-
-   box.appendChild(bar);
-
- });
+  });
 
 
- const wins=
- trades.filter(
-   t=>t.result==="WIN"
- ).length;
+  const max=Math.max(
+    ...curve,
+    0
+  );
 
- const losses=
- trades.filter(
-   t=>t.result==="LOSS"
- ).length;
+  const min=Math.min(
+    ...curve,
+    0
+  );
 
- const closed=
- wins+losses;
-
- const winRate=
- closed
- ? wins/closed*100
- : 0;
+  const range=Math.max(
+    1,
+    max-min
+  );
 
 
- document.getElementById(
-   "performanceSummary"
- ).innerHTML=
+  curve.forEach(function(v){
 
- `
- Trades: <b>${trades.length}</b><br>
- Wins: <b class="green">${wins}</b><br>
- Losses: <b class="red">${losses}</b><br>
- Win Rate:
- <b class="cyan">
- ${winRate.toFixed(1)}%
- </b><br>
- Net Result:
- <b>
- ${running>=0?"+":""}${running.toFixed(2)}R
- </b>
- `;
+    const bar=document.createElement(
+      "div"
+    );
+
+    bar.className="bar";
+
+    bar.style.height=
+      Math.max(
+        4,
+        ((v-min)/range)*100
+      )+"%";
+
+    box.appendChild(bar);
+
+  });
+
+
+  const wins=trades.filter(
+    function(t){
+      return t.result==="WIN";
+    }
+  ).length;
+
+  const losses=trades.filter(
+    function(t){
+      return t.result==="LOSS";
+    }
+  ).length;
+
+  const closed=wins+losses;
+
+  const winRate=closed
+    ?wins/closed*100
+    :0;
+
+
+  document.getElementById(
+    "performanceSummary"
+  ).innerHTML=`
+
+    Trades: <b>${trades.length}</b><br>
+
+    Wins:
+    <b class="green">${wins}</b><br>
+
+    Losses:
+    <b class="red">${losses}</b><br>
+
+    Win Rate:
+    <b class="cyan">
+      ${winRate.toFixed(1)}%
+    </b><br>
+
+    Net Result:
+    <b>
+      ${running>=0?"+":""}
+      ${running.toFixed(2)}R
+    </b>
+
+  `;
 
 }
 
@@ -2853,88 +2432,98 @@ CSV EXPORT
 
 function exportCSV(){
 
- if(!trades.length){
+  if(!trades.length){
 
-   alert(
-     "No trades to export."
-   );
+    alert(
+      "No trades to export."
+    );
 
-   return;
-
- }
-
-
- const header=[
-   "Date",
-   "Pair",
-   "Direction",
-   "Entry",
-   "Stop Loss",
-   "Take Profit",
-   "R:R",
-   "Result",
-   "R"
- ];
+    return;
+  }
 
 
- const rows=
- trades.map(t=>[
-
-   t.date,
-   t.pair,
-   t.direction,
-   t.entry,
-   t.stop,
-   t.target,
-   "1:"+Number(t.rr).toFixed(2),
-   t.result,
-   t.r
-
- ]);
+  const header=[
+    "Date",
+    "Pair",
+    "Direction",
+    "Entry",
+    "Stop Loss",
+    "Take Profit",
+    "R:R",
+    "Result",
+    "R"
+  ];
 
 
- const csv=
- [header,...rows]
- .map(row=>
-   row.map(v=>
-     `"${String(v)
-       .replace(/"/g,'""')}"`
-   ).join(",")
- )
- .join("\n");
+  const rows=trades.map(
+    function(t){
+
+      return [
+
+        t.date,
+        t.pair,
+        t.direction,
+        t.entry,
+        t.stop,
+        t.target,
+        "1:"+Number(t.rr).toFixed(2),
+        t.result,
+        t.r
+
+      ];
+
+    }
+  );
 
 
- const blob=
- new Blob(
-   [csv],
-   {
-     type:
-     "text/csv;charset=utf-8;"
-   }
- );
+  const csv=[header,...rows]
+    .map(function(row){
+
+      return row.map(
+        function(v){
+
+          return '"'+
+            String(v)
+              .replace(/"/g,'""')+
+            '"';
+
+        }
+      ).join(",");
+
+    })
+    .join("\n");
 
 
- const url=
- URL.createObjectURL(blob);
+  const blob=new Blob(
+    [csv],
+    {
+      type:"text/csv;charset=utf-8;"
+    }
+  );
 
 
- const link=
- document.createElement("a");
+  const url=URL.createObjectURL(blob);
 
- link.href=url;
+  const link=document.createElement("a");
 
- link.download=
- "tradelab-journal.csv";
+  link.href=url;
 
- link.click();
+  link.download=
+    "tradelab-journal.csv";
 
- URL.revokeObjectURL(url);
+  document.body.appendChild(link);
+
+  link.click();
+
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
 
 }
 
 
 /* =====================================================
-START
+START APP
 ===================================================== */
 
 generateCandles();
@@ -2943,12 +2532,16 @@ calculateRisk();
 
 updateJournal();
 
-window.addEventListener(
- "resize",
- resizeChart
-);
+setTimeout(function(){
 
-resizeChart();
+  resizeChart();
+
+},100);
+
+window.addEventListener(
+  "resize",
+  resizeChart
+);
 
 </script>
 
